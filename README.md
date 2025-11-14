@@ -23,7 +23,7 @@ The Customer Portal is a web application that allows users to register, login, a
 
 Backend: Node.js, Express.js
 
-Database: MySQL
+Database: MySQL Cloud
 
 Templating Engine: Handlebars (hbs)
 
@@ -63,8 +63,10 @@ CREATE TABLE customers1 (
 
 
 ```bash
-git clone <repository_url>
+
+git clone https://github.com/shijuvtm/Customers-Portal.git
 cd customer-portal
+
 ```
 
 2. Install dependencies
