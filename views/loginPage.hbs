@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+ </head>
+ <body class="bg-gray-100">
+   <h1 class="text-2xl font-semibold text-center mb-6">Customer Registration Portal</h1>
+   <div class="flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
+     <h2 class="text-2xl font-semibold text-center mb-6">Customer Login</h2>
+
+     <!-- Error message -->
+     {{#if loginError}}
+       <p class="text-red-500 text-sm text-center mb-4">{{errorMessage}}</p>
+     {{/if}}
+     <form action="/login" method="POST" class="space-y-4">
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email ID</label>
+        <input type="email" name="email" placeholder="Enter your email" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input type="password" name="password" placeholder="Enter your password" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+      </div>
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200"> Login </button>
+      <div class="mt-4 text-center">
+       <p class="text-sm text-gray-600">Don't have an account? <a href="/signup" class="text-blue-600 hover:text-blue-800 font-medium">Sign up here</a></p>
+      </div>
+     </form>
+    </div>
+   </div>
+ </body>
+</html>

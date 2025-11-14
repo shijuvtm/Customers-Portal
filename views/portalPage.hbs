@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Registration Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  function highlightSearch() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("#customerTable tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+
+        if (input !== "" && text.includes(input)) {
+            row.style.backgroundColor = "yellow";   // Highlight
+        } else {
+            row.style.backgroundColor = "";         // Remove highlight
+        }
+    });
+}
+</script>
+</head>
+<body class="bg-gray-100">
+
+  <div class="container mx-auto p-6">
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-center mb-8">Customer Registration Portal</h1>
+
+    <!-- Customer Registration Form -->
+    <div class="bg-white p-6 rounded-2xl shadow-md mb-10">
+      <h2 class="text-2xl font-semibold mb-4">Register New Customer</h2>
+      {{#if formError}}
+        <p class="text-red-500 mb-4">{{formError}}</p>
+      {{/if}}
+      <form action="/register" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Company Name</label>
+          <input type="text" name="company_name" placeholder="Enter company name" class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" name="email" placeholder="Enter email" class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Contact 1</label>
+          <input type="text" name="contact1" placeholder="Primary contact" class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Contact 2</label>
+          <input type="text" name="contact2" placeholder="Secondary contact" class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700">Company Address</label>
+          <textarea name="address" placeholder="Enter company address" class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" required></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Country</label>
+          <input type="text" name="country" placeholder="Country" class="mt-1 w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+        </div>
+
+        <div class="md:col-span-2 text-right">
+          <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Register</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Customer List View -->
+    <div class="bg-white p-6 rounded-2xl shadow-md">
+      <h2 class="text-2xl font-semibold mb-4">Customer List</h2>
+
+      <!-- Search Bar -->
+      <form id="searchForm" class="mb-4 flex flex-col md:flex-row gap-2">
+     <input id="searchInput" onkeyup="highlightSearch()"  type="text" name="q"
+    placeholder="Search by company, email, contact, country"
+    class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+  
+  <button type="submit"
+    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+    Search
+  </button>
+   </form>
+
+      <!-- Customer Table -->
+      <div class="overflow-x-auto">
+        <table id="customerTable" class="w-full border-collapse border border-gray-300 text-left">
+          <thead>
+            <tr class="bg-gray-200">
+              <th class="px-4 py-2 border">Company Name</th>
+              <th class="px-4 py-2 border">Email</th>
+              <th class="px-4 py-2 border">Contact 1</th>
+              <th class="px-4 py-2 border">Contact 2</th>
+              <th class="px-4 py-2 border">Address</th>
+              <th class="px-4 py-2 border">Country</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each customers}}
+            <tr class="hover:bg-gray-100">
+              <td class="px-4 py-2 border">{{company_name}}</td>
+              <td class="px-4 py-2 border">{{email}}</td>
+              <td class="px-4 py-2 border">{{contact1}}</td>
+              <td class="px-4 py-2 border">{{contact2}}</td>
+              <td class="px-4 py-2 border">{{address}}</td>
+              <td class="px-4 py-2 border">{{country}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+
+      </div> 
+  </div>
+  <div class="pt-4 flex justify-end">
+  <a href="/logout"
+     class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+     Logout
+  </a>
+</div>
+  </div>
+
+</body> 
+</html>

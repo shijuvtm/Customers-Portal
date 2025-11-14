@@ -1,0 +1,75 @@
+const db = require('../config/connection');
+
+module.exports = {
+  douserLogin: async ({ email, password }) => {
+    const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+
+    if (rows.length > 0) {
+      const user = rows[0];
+      if (user.password === password) return { status: true, user };
+      else return { status: false, emailExists: true };
+    } else {
+      return { status: false, emailExists: false };
+    }
+  },
+
+  doSignup: async ({ name, email, password }) => {
+    const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+    if (rows.length > 0) return { status: false, message: 'Email already exists' };
+
+    await db.query(
+      'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
+      [name, email, password]
+    );
+
+    return { status: true };
+  },
+
+  // ✅ FIXED – Changed pool → db
+  registerCustomer: async (data) => {
+    try {
+      const { company_name, email, contact1, contact2, address, country } = data;
+
+      const sql = `
+        INSERT INTO customers1
+        (company_name, email, contact1, contact2, address, country)
+        VALUES (?, ?, ?, ?, ?, ?)
+      `;
+
+      const [result] = await db.execute(sql, [
+        company_name,
+        email,
+        contact1,
+        contact2,
+        address,
+        country
+      ]);
+
+      return { success: true, insertId: result.insertId };
+
+    } catch (err) {
+      console.log("Helper register error:", err);
+      throw err;
+    }
+  },
+
+  // ✅ FIXED – Changed pool → db
+  getCustomers: async () => {
+    try {
+      const [rows] = await db.query("SELECT * FROM customers1 ORDER BY id DESC");
+      return rows;
+    } catch (err) {
+      throw err;
+    }
+  },
+
+  // ✅ FIXED – Changed pool → db
+  searchCustomers: async (keyword) => {
+    try {
+      const [result] = await db.query(`CALL searchCustomers(?)`, [keyword]);
+      return result[0];
+    } catch (err) {
+      throw err;
+    }
+  }
+};
